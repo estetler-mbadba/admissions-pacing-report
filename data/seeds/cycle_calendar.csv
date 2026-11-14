@@ -1,0 +1,28 @@
+cycle,event,event_date,label
+2023,cycle_start,2022-08-01,Application opens
+2023,ed1_deadline,2022-11-15,Early Decision I deadline
+2023,ed1_release,2022-12-14,Early Decision I decisions
+2023,ed2_deadline,2023-01-15,Early Decision II deadline
+2023,rd_deadline,2023-01-15,Regular Decision deadline
+2023,ed2_release,2023-02-10,Early Decision II decisions
+2023,rd_release,2023-03-22,Regular Decision decisions
+2023,deposit_deadline,2023-05-01,Deposit deadline
+2023,census,2023-09-12,Fall census
+2024,cycle_start,2023-08-01,Application opens
+2024,ed1_deadline,2023-11-15,Early Decision I deadline
+2024,ed1_release,2023-12-15,Early Decision I decisions
+2024,ed2_deadline,2024-01-15,Early Decision II deadline
+2024,rd_deadline,2024-01-15,Regular Decision deadline
+2024,ed2_release,2024-02-09,Early Decision II decisions
+2024,rd_release,2024-03-22,Regular Decision decisions
+2024,deposit_deadline,2024-05-01,Deposit deadline
+2024,census,2024-09-10,Fall census
+2025,cycle_start,2024-08-01,Application opens
+2025,ed1_deadline,2024-11-15,Early Decision I deadline
+2025,ed1_release,2024-12-13,Early Decision I decisions
+2025,ed2_deadline,2025-01-15,Early Decision II deadline
+2025,rd_deadline,2025-01-15,Regular Decision deadline
+2025,ed2_release,2025-02-07,Early Decision II decisions
+2025,rd_release,2025-03-19,Regular Decision decisions
+2025,deposit_deadline,2025-05-01,Deposit deadline
+2025,census,2025-09-09,Fall census

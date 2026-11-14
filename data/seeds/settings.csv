@@ -1,0 +1,4 @@
+key,value,note
+home_state,OH,"The example college's home state. Change it and rebuild: in-state counts and the Home state territory follow."
+default_report_date,2025-04-14,"The report date the pages open on. Must be a Monday in the newest cycle."
+export_date,2025-09-15,"The day the exports were taken. A class is finished once its census date is before this day; only finished classes are scored against their final enrollment."

@@ -1,0 +1,7 @@
+# The full exports are rebuilt by `make data` (seeded, identical every run); data/sample holds the first rows of each.
+data/exports/
+build/
+__pycache__/
+*.pyc
+.DS_Store
+wip/

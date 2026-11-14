@@ -1,0 +1,26 @@
+interaction_id,person_id,type,event_date,status
+I5000001,P1085244,College fair,2023-12-06,Attended
+I5000004,P1120024,Admitted student day,2025-04-19,Registered - no show
+I5000015,P1051390,High school visit,2023-09-16,Attended
+I5000020,P1372600,College fair,2023-07-02,Attended
+I5000031,P1091555,Virtual session,2023-12-04,Attended
+I5000041,P1155333,College fair,2024-10-14,Attended
+I5000044,P1111466,Virtual session,2022-06-06,Attended
+I5000046,P1301318,High school visit,2022-10-06,Attended
+I5000047,P1398629,Virtual session,2023-04-29,Registered - no show
+I5000055,P1121716,High school visit,2023-09-13,Attended
+I5000058,P1364064,Campus visit,2024-11-15,Attended
+I5000059,P1289454,Interview,2023-11-30,Attended
+I5000065,P1220205,High school visit,2023-10-15,Attended
+I5000067,P1054799,College fair,2022-06-15,Attended
+I5000068,P1087521,College fair,2024-12-09,Attended
+I5000072,P1072324,Virtual session,2022-12-29,Attended
+I5000075,P1104372,Campus visit,2022-06-07,Attended
+I5000093,P1291140,High school visit,2023-09-17,Attended
+I5000094,P1364226,Campus visit,2023-01-28,Attended
+I5000095,P1115388,College fair,2022-11-15,Attended
+I5000103,P1331934,Virtual session,2022-12-10,Attended
+I5000110,P1212181,High school visit,2022-11-01,Attended
+I5000112,P1167173,Virtual session,2022-10-30,Attended
+I5000114,P1086570,High school visit,2023-09-24,Attended
+I5000120,P1161121,Campus visit,2023-12-01,Attended

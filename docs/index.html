@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admissions Pacing Report</title>
+<meta name="description" content="A weekly admissions pacing report built on synthetic records: where an entering class stands against the same date in earlier years, and where it is projected to land.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="bar">
+  <div class="wrap">
+    <div class="mast-in">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Admissions Pacing Report</span></a>
+      <span class="badge" title="Every record is synthetic. No record describes a real person.">Synthetic data</span>
+      <a class="status" id="status" href="methods.html#checks"></a>
+    </div>
+    <div class="controls" role="group" aria-label="Report controls">
+      <div class="ctl ctl-week">
+        <span class="ctl-label" id="week-label">Report week <b id="week-out"></b></span>
+        <div class="week-row">
+          <button class="step" id="prev" type="button" aria-label="Previous week" title="Previous week (left arrow key)"><svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M6.5 1L1.5 6l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="slider">
+            <input type="range" id="week" min="0" step="1" aria-label="Report week">
+            <div class="ticks" id="ticks"></div>
+          </div>
+          <button class="step" id="next" type="button" aria-label="Next week" title="Next week (right arrow key)"><svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <div class="opts">
+        <div class="ctl">
+          <span class="ctl-label" id="cmp-label">Compare with</span>
+          <div class="seg" id="cmp" role="radiogroup" aria-labelledby="cmp-label"></div>
+        </div>
+        <div class="ctl">
+          <label class="ctl-label" for="dim">Break down by</label>
+          <select class="dim" id="dim" aria-label="Break down by"></select>
+        </div>
+        <div class="ctl">
+          <span class="ctl-label" aria-hidden="true">After the report date</span>
+          <label class="switch"><input type="checkbox" role="switch" id="reveal"><span>Show what happened next</span></label>
+        </div>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Sections of this page">
+      <a href="#summary" data-scroll="summary" data-sections="summary">Summary</a>
+      <a href="#pacing" data-scroll="pacing" data-sections="pacing">Pacing</a>
+      <a href="#segments" data-scroll="segments" data-sections="segments">Segments</a>
+      <a href="#projection" data-scroll="projection" data-sections="projection">Projection</a>
+      <a href="#trust" data-scroll="trust" data-sections="trust">Accuracy</a>
+      <a href="#territories" data-scroll="territories" data-sections="territories" id="tab-territories">Territories</a>
+      <a class="aside" id="to-summary" href="summary.html">One-page summary</a>
+      <a class="aside" id="to-methods" href="methods.html">Methods and checks</a>
+    </nav>
+  </div>
+</div>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow" id="eyebrow"></p>
+  <h1 id="headline"></h1>
+  <p class="deck" id="deck"></p>
+  <p class="disclaimer">Every record is synthetic. The college in this example is invented. Any resemblance to a real college is coincidental.</p>
+</header>
+
+<section id="summary">
+  <p class="kicker">Where the class stands</p>
+  <div class="tiles" id="tiles"></div>
+  <p class="tiles-note" id="tiles-note"></p>
+  <h2 class="minor">Key findings</h2>
+  <ol class="kf" id="kf"></ol>
+</section>
+
+<section id="pacing">
+  <p class="kicker" id="pacing-kicker">Pacing</p>
+  <h2 id="pacing-title"></h2>
+  <p class="finding" id="pacing-finding"></p>
+  <div id="pacing-notes"></div>
+  <div id="pacing-chart"></div>
+</section>
+
+<section id="segments">
+  <p class="kicker" id="segments-kicker">Segments</p>
+  <h2 id="segments-title"></h2>
+  <p class="finding" id="segments-finding"></p>
+  <div class="card">
+    <h3 id="segments-head"></h3>
+    <p class="sub" id="segments-sub"></p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Segment table"><table id="segments-table"></table></div>
+    <p class="source" id="segments-source"></p>
+  </div>
+</section>
+
+<section id="projection">
+  <p class="kicker">Where the class will land</p>
+  <h2 id="projection-title"></h2>
+  <p class="finding" id="projection-finding"></p>
+  <p class="callout" id="projection-warning" hidden></p>
+  <p class="callout" id="projection-plan" hidden></p>
+  <div class="tiles proj" id="projection-tiles"></div>
+  <p class="tiles-note" id="projection-note"></p>
+  <div class="grid-2 wide-right" style="margin-top:16px">
+    <div id="projection-parts"></div>
+    <div id="projection-chart"></div>
+  </div>
+</section>
+
+<section id="trust">
+  <p class="kicker">How far to trust it</p>
+  <h2 id="trust-title"></h2>
+  <p class="finding" id="trust-finding" style="margin-bottom:8px"></p>
+  <ul class="plain" id="trust-list" style="margin:0 0 18px"></ul>
+  <div class="card">
+    <h3 id="backtest-head"></h3>
+    <p class="sub" id="backtest-sub"></p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Back-test table"><table id="backtest-table"></table></div>
+    <p class="source" id="backtest-source"></p>
+  </div>
+  <div class="card">
+    <h3 id="bias-head"></h3>
+    <p class="sub" id="bias-sub"></p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Bias check table"><table id="bias-table"></table></div>
+    <p class="source" id="bias-source"></p>
+  </div>
+</section>
+
+<section id="territories" hidden>
+  <p class="kicker">Undecided admits by territory</p>
+  <h2 id="territories-title"></h2>
+  <p class="finding" id="territories-finding"></p>
+  <div class="card">
+    <h3 id="territories-head"></h3>
+    <p class="sub" id="territories-sub"></p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Territory table"><table id="territories-table"></table></div>
+    <p class="source" id="territories-source"></p>
+  </div>
+</section>
+
+<hr>
+<footer>
+  <p><span class="status-pill" id="checks-pill"></span></p>
+  <p><strong>What is real.</strong> The method. The cleaning rules, the SQL, the three projections, the back-test, and the accuracy checks all run exactly as described on the methods page.</p>
+  <p><strong>What is invented.</strong> Everything else. The example college is a made-up selective liberal arts college. Every person, date, territory, visit, aid record, and deposit was generated by a program. <span id="foot-invented"></span></p>
+  <p>This is a replay. Each report date shows only what the files held that Monday morning. The college in this example is invented. Any resemblance to a real college is coincidental.</p>
+  <p>Built by Eric Stetler with Claude Code, an AI coding agent. The pipeline is Python and SQL with no paid tools; the charts are hand-built SVG. See <a id="foot-methods-2" href="methods.html">methods and checks</a> for definitions, cleaning rules, how each projection works, and how the AI's work was verified.</p>
+  <p><a id="foot-summary" href="summary.html">One-page summary for leadership</a> · <a id="foot-methods" href="methods.html">Methods and checks</a></p>
+</footer>
+
+</div>
+<script src="data/report-data.js"></script>
+<script src="data/checks.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/core.js"></script>
+<script src="js/report.js"></script>
+</body>
+</html>

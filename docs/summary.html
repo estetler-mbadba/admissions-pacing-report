@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-page summary: Admissions Pacing Report</title>
+<meta name="description" content="A one-page summary of the weekly admissions pacing report for leadership, built on synthetic records for an invented college.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="bar no-print">
+  <div class="wrap">
+    <div class="mast-in">
+      <a class="brand" id="brand" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Admissions Pacing Report</span></a>
+      <span class="badge" title="Every record is synthetic. No record describes a real person.">Synthetic data</span>
+      <a class="status" id="status" href="methods.html#checks"></a>
+    </div>
+    <div class="controls" role="group" aria-label="Summary controls">
+      <div class="ctl ctl-week">
+        <span class="ctl-label" id="week-label">Report week <b id="week-out"></b></span>
+        <div class="week-row">
+          <button class="step" id="prev" type="button" aria-label="Previous week" title="Previous week (left arrow key)"><svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M6.5 1L1.5 6l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="slider">
+            <input type="range" id="week" min="0" step="1" aria-label="Report week">
+            <div class="ticks" id="ticks"></div>
+          </div>
+          <button class="step" id="next" type="button" aria-label="Next week" title="Next week (right arrow key)"><svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <div class="opts">
+        <div class="ctl">
+          <span class="ctl-label" id="cmp-label">Compare with</span>
+          <div class="seg" id="cmp" role="radiogroup" aria-labelledby="cmp-label"></div>
+        </div>
+        <div class="ctl">
+          <span class="ctl-label" aria-hidden="true">One US Letter page</span>
+          <button class="print-btn" id="print" type="button">Print this page</button>
+        </div>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Pages of this report">
+      <a href="summary.html" aria-current="page">One-page summary</a>
+      <a id="to-report" href="index.html">Full weekly report</a>
+      <a id="to-methods" href="methods.html">Methods and checks</a>
+    </nav>
+  </div>
+</div>
+<div class="wrap">
+<main class="sheet" id="sheet">
+  <div class="sheet-head">
+    <span class="sheet-brand"><span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Admissions Pacing Report</span></span> <span class="badge">Synthetic data</span></span>
+    <span class="what" id="what"></span>
+  </div>
+  <h1 id="headline"></h1>
+  <ul class="lede" id="lede"></ul>
+  <div class="tiles" id="tiles"></div>
+  <div class="pair">
+    <div id="chart"></div>
+    <div id="range"></div>
+  </div>
+  <div class="caveats" id="caveats"></div>
+  <div class="foot"><span id="foot-left"></span><span id="foot-right"></span></div>
+</main>
+<p class="note no-print" style="max-width:8.5in;margin:0 auto 40px;padding:0 4px">This page prints on one US Letter sheet. It always shows the report as it stood that Monday, with nothing from later weeks. <a id="to-report-2" href="index.html">Open the full weekly report</a>. Built by Eric Stetler with Claude Code, an AI coding agent.</p>
+</div>
+<script src="data/report-data.js"></script>
+<script src="data/checks.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/core.js"></script>
+<script src="js/summary.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+cycle,phase,method,basis,weeks,mean_abs_error,max_abs_error,mean_abs_pct_error
+2024,1 Before Early Decision results,Pipeline,2023,13,35.6831,66.0848,6.2712
+2024,2 Before Regular Decision results,Pipeline,2023,14,14.6380,39.5471,2.5726
+2024,2 Before Regular Decision results,Ratio,2023,13,6.3071,20.0172,1.1084
+2024,3 Regular Decision reply window,Pipeline,2023,6,31.5050,63.4370,5.5369
+2024,3 Regular Decision reply window,Ratio,2023,6,64.6326,122.9766,11.3590
+2024,3 Regular Decision reply window,Yield model,2023,6,35.1298,54.4425,6.1740
+2024,4 After the deposit deadline,Pipeline,2023,20,12.4984,134.0987,2.1965
+2024,4 After the deposit deadline,Ratio,2023,20,13.6678,153.9433,2.4021
+2025,1 Before Early Decision results,Pipeline,2023,19,41.1331,95.4420,7.5474
+2025,1 Before Early Decision results,Pipeline,2024,13,25.2617,37.4895,4.6352
+2025,2 Before Regular Decision results,Pipeline,2023,14,24.2923,79.6741,4.4573
+2025,2 Before Regular Decision results,Pipeline,2024,14,16.3103,49.2765,2.9927
+2025,2 Before Regular Decision results,Ratio,2023,13,34.0819,114.9884,6.2536
+2025,2 Before Regular Decision results,Ratio,2024,13,33.7338,111.0601,6.1897
+2025,3 Regular Decision reply window,Pipeline,2023,6,2.5932,7.0188,0.4758
+2025,3 Regular Decision reply window,Pipeline,2024,6,28.6323,55.6419,5.2536
+2025,3 Regular Decision reply window,Ratio,2023,6,29.3423,48.9211,5.3839
+2025,3 Regular Decision reply window,Ratio,2024,6,105.2474,175.0904,19.3114
+2025,3 Regular Decision reply window,Yield model,2023,6,7.0798,9.9192,1.2991
+2025,3 Regular Decision reply window,Yield model,"2023, 2024",6,7.2615,21.5076,1.3324
+2025,3 Regular Decision reply window,Yield model,2024,6,27.9551,43.4068,5.1294
+2025,4 After the deposit deadline,Pipeline,2023,20,1.6175,3.9957,0.2968
+2025,4 After the deposit deadline,Pipeline,2024,20,10.3958,103.0516,1.9075
+2025,4 After the deposit deadline,Ratio,2023,20,1.7461,6.0165,0.3204
+2025,4 After the deposit deadline,Ratio,2024,20,15.8724,193.8910,2.9124

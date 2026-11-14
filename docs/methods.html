@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methods and checks: Admissions Pacing Report</title>
+<meta name="description" content="How the weekly admissions pacing report defines each stage, cleans the raw files, projects the class, and checks its own work. Synthetic records for an invented college.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="bar">
+  <div class="wrap">
+    <div class="mast-in">
+      <a class="brand" id="brand" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Admissions Pacing Report</span></a>
+      <span class="badge" title="Every record is synthetic. No record describes a real person.">Synthetic data</span>
+      <a class="status" id="status" href="#checks" data-scroll="checks"></a>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Sections of this page">
+      <a href="#definitions" data-scroll="definitions" data-sections="definitions">Definitions</a>
+      <a href="#cleaning" data-scroll="cleaning" data-sections="cleaning">Cleaning</a>
+      <a href="#reconciliation" data-scroll="reconciliation" data-sections="reconciliation">Reconciliation</a>
+      <a href="#checks" data-scroll="checks" data-sections="checks">Checks</a>
+      <a href="#projections" data-scroll="projections" data-sections="projections">Projections</a>
+      <a href="#backtest" data-scroll="backtest" data-sections="backtest">Back-test</a>
+      <a href="#seeds" data-scroll="seeds" data-sections="seeds" id="tab-seeds" hidden>Other seeds</a>
+      <a href="#bias" data-scroll="bias" data-sections="bias">Bias check</a>
+      <a href="#limits" data-scroll="limits" data-sections="limits">Limits</a>
+      <a class="aside" id="to-report" href="index.html">Weekly report</a>
+      <a class="aside" id="to-summary" href="summary.html">One-page summary</a>
+    </nav>
+  </div>
+</div>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow">Methods and checks</p>
+  <h1>How every number is defined, cleaned, projected, and checked</h1>
+  <p class="deck">What each stage counts, how the raw files are cleaned, which totals the model has to reproduce, how the three projections work, and how each one was tested.</p>
+  <p class="disclaimer">Every record is synthetic. The college in this example is invented. Any resemblance to a real college is coincidental.</p>
+</header>
+
+<section id="definitions">
+  <h2>Definitions</h2>
+  <p class="finding" id="def-finding"></p>
+  <div class="card"><div class="table-scroll" tabindex="0" role="region" aria-label="Stage definitions">
+    <table class="text">
+      <thead><tr><th scope="col">Stage</th><th scope="col">What it counts</th><th scope="col">Can be broken down by</th></tr></thead>
+      <tbody id="def-rows"></tbody>
+    </table>
+  </div>
+  <p class="source">Every count is a running total as of a report date. Net deposits can fall, because a cancelled deposit is subtracted on the day it is cancelled. Synthetic data.</p></div>
+  <div class="card">
+    <h3>Breakdowns</h3>
+    <p class="sub" id="dim-sub"></p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Breakdowns">
+      <table class="text">
+        <thead><tr><th scope="col">Breakdown</th><th scope="col">Groups</th></tr></thead>
+        <tbody id="dim-rows"></tbody>
+      </table>
+    </div>
+    <p class="source">Every breakdown adds up to the total for its stage. Synthetic data.</p>
+  </div>
+  <div class="card">
+    <h3>Key dates, and the first report that includes each</h3>
+    <p class="sub">A report dated Monday counts everything through Sunday night, so an event appears in the first report dated after it.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Key dates"><table id="cal-table"></table></div>
+    <p class="source">The newest class sets the report dates. Each earlier class is read on the same month and day one or two years before, so fixed deadlines line up across years. Where a decision release fell on a different day, the report says so for about two weeks afterward. Synthetic data.</p>
+  </div>
+</section>
+
+<section id="cleaning">
+  <h2>Cleaning rules</h2>
+  <p class="finding" id="clean-finding"></p>
+  <ol class="steps" id="rules">
+    <li><strong>Staff test records are not people.</strong> Records tagged as tests are dropped before anything is counted.</li>
+    <li><strong>One person per email address.</strong> The inquiry form and the application sometimes create two records for one student, with addresses that differ only in capitals or a stray space. The earliest record is kept and every other record points to it.</li>
+    <li><strong>One spelling per state.</strong> A state written out, abbreviated, in lower case, or with a stray space is the same state. A person outside the United States is International. Residency and territory follow from that.</li>
+    <li><strong>Submit dates are Eastern dates.</strong> Submit times arrive in UTC. A file sent late on deadline night is stamped the next day in UTC, which would move it past the deadline and into the wrong week. Times are converted to Eastern time before the date is taken.</li>
+    <li><strong>One application per person per entering class.</strong> When a student submits through two platforms, the application the office acted on is kept. If neither has a released decision, the earlier one is kept.</li>
+    <li><strong>Only released decisions count.</strong> A decision that was entered and then replaced before release was never seen by the applicant.</li>
+  </ol>
+  <div class="card" style="margin-top:18px">
+    <h3>What the rules removed from the application export, by class</h3>
+    <p class="sub" id="clean-sub"></p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Cleaning waterfall"><table id="clean-table"></table></div>
+    <p class="source">Rows with a minus sign are removed. Rows without one are counts that remain. Rules that change a value and remove no row, such as the state and time zone rules, are measured in the checks below. Synthetic data.</p>
+  </div>
+  <p class="note"><strong>"Applications" means two things.</strong> <span id="apps-two"></span> The reported total follows the federal definition: completed files whose applicant was notified of admission, denial, a waitlist place, or withdrawal. A completed file withdrawn before a decision counts. A file that was never completed does not.</p>
+</section>
+
+<section id="reconciliation">
+  <h2>Reconciliation with the reported totals</h2>
+  <p class="finding" id="rec-finding"></p>
+  <p class="note" style="margin:0 0 16px">The reported totals are the counts the example college filed for each class. They are invented, like everything else here. They still do real work: the cleaning rules are right only if the cleaned records add back up to the totals the office reported.</p>
+  <div class="card"><div class="table-scroll" tabindex="0" role="region" aria-label="Reconciliation table">
+    <table id="rec-table"></table>
+  </div>
+  <p class="source">Model total: counted from the cleaned records. Reported total: the figure the example college filed. Synthetic data.</p></div>
+</section>
+
+<section id="checks">
+  <h2>Accuracy checks</h2>
+  <p class="finding" id="checks-finding"></p>
+  <p class="note" style="margin:0 0 6px">This project was built by directing Claude Code, an AI coding agent, in plain English. The AI wrote the Python, the SQL, and the page code. The checks rest on four ideas.</p>
+  <ul class="plain" id="check-ideas">
+    <li><strong>Reconcile.</strong> The cleaned model reproduces every total the college reported, and leaving out any one cleaning rule breaks the match. <span data-group="Reconcile"></span></li>
+    <li><strong>Second way.</strong> Pacing counts, application states, and the staff requests are recomputed in plain Python, without the SQL, and the two must agree. <span data-group="Second way"></span></li>
+    <li><strong>No hindsight.</strong> Everything after a report date is deleted for every class, the whole pipeline is rebuilt on what is left, and that day's report must not change. <span id="hindsight-dates"></span> <span data-group="No hindsight"></span></li>
+    <li><strong>Add up.</strong> Every breakdown adds up to its total, and every application is in exactly one state each week. <span data-group="Add up"></span></li>
+  </ul>
+  <p class="note" style="margin:10px 0 16px"><strong>What is not checked a second way:</strong> the projections and the yield model. They are tested against what happened in the back-test below. They are not recomputed by an independent method.</p>
+  <div class="card" id="checks-card"><div class="table-scroll" tabindex="0" role="region" aria-label="Accuracy checks">
+    <table class="text">
+      <thead><tr><th scope="col">Kind</th><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Detail</th></tr></thead>
+      <tbody id="checks-rows"></tbody>
+    </table>
+  </div>
+  <p class="source">The checks are run by <code>pipeline/checks.py</code> each time the data is built. Synthetic data.</p></div>
+</section>
+
+<section id="projections">
+  <h2>How the three projections work</h2>
+  <p class="finding">Each projection answers the same question, where will the class land, using only what was known on the report date plus the full story of an earlier class that had already finished.</p>
+  <div class="card">
+    <h3>Pipeline method</h3>
+    <p class="body">Put every application in one state on the report date: banked deposit, admitted with no reply, on the waitlist, in review, closed, or not yet submitted. For each state, round, and residency, ask how often applications in that position went on to enroll in an earlier class at the same week. Multiply and add. It is plain SQL, and every step can be read.</p>
+    <ul class="plain">
+      <li>A segment with fewer than <span data-m="cell_min"></span> applications in the earlier class that week borrows the rate for its whole round. If the round is thin that week too, it borrows from the nearest week that has enough.</li>
+      <li>Applications that have not arrived cannot be counted, so they are estimated from pace: the earlier class's remaining applications, scaled by this class's applications to date over the earlier class's at the same point. <span data-m="pace_prior"></span> is added to both sides of that ratio, so it starts near 1 when there is little to go on and moves toward the observed pace with no sudden switch.</li>
+      <li>An earlier class is used only for report dates after its own census. Before that its final enrollment was not yet known, and using it would be hindsight. <span id="baseline-start"></span></li>
+      <li>The waitlist state means offered a place on the waitlist, whether or not the student has accepted it. Files that are never completed are closed by the office after decisions, so nothing stays in review.</li>
+      <li>"Compare with" on the report chooses the earlier class.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Ratio method</h3>
+    <p class="body">Net deposits to date, scaled by how much of the earlier class was still to come at the same week. It is simple and easy to explain. It needs <span data-m="ratio_min_deposits"></span> net deposits in both classes, because below that it is noise, and it is thrown off whenever the earlier class's deposits came early or late.</p>
+  </div>
+  <div class="card">
+    <h3>Yield model</h3>
+    <p class="body">A model of each admitted student who has not replied. In each report week between Regular Decision offers and the deposit deadline, a logistic regression is fitted on earlier classes' undecided admits at the same week. The outcome is whether the student was enrolled at census. Its expected enrollments replace the pipeline's figure for undecided admits. Deposits already paid, the waitlist, and files in review stay as the pipeline has them.</p>
+    <ul class="plain">
+      <li><strong>Only what was known.</strong> A visit next week is not a feature today, and a student's financial need is unknown until the aid offer is in hand.</li>
+      <li><strong>Enough students.</strong> It is fitted when at least <span data-m="model_min_target"></span> admitted students are undecided and the earlier classes had at least <span data-m="model_min_train"></span> at the same week.</li>
+      <li><strong>Support check.</strong> A trait that fewer than <span data-m="model_min_support"></span> students in the earlier classes had is not estimated, not guessed at. When at least <span data-m-pct="warn_share"></span> of the undecided admits being projected have such a trait, the week carries a warning: the model is being asked about a situation it never saw.</li>
+      <li><strong>Range.</strong> A <span data-m="range_pct"></span>% range. It covers chance in how undecided admits reply plus the uncertainty in the fitted model. It holds the rest of the projection fixed. It does not cover a year that behaves differently from the ones before it.</li>
+      <li><strong>Like for like.</strong> The model is fitted once for each single earlier class and once for all earlier classes together, so it can be compared with the SQL projections on the same information. The report shows the model that learned from all earlier classes together.</li>
+      <li id="model-weeks"></li>
+    </ul>
+    <h3 style="margin-top:16px" id="coef-head"></h3>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Yield model features"><table id="coef-table"></table></div>
+    <p class="source">An odds ratio above 1 means the student is more likely to enroll than a student without that trait, other things equal. "Not estimated" means too few students in the earlier classes had the trait. The model has a small ridge penalty, so rare traits are pulled toward 1. Synthetic data.</p>
+    <div id="warn-block" hidden>
+      <h3 style="margin-top:18px" id="warn-head"></h3>
+      <p class="sub" id="warn-sub"></p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Weeks with a model warning"><table class="text" id="warn-table"></table></div>
+      <p class="source">The share is the part of that week's undecided admits with a trait the model could not learn. Synthetic data.</p>
+    </div>
+  </div>
+  <p class="callout"><strong>A planning number, not a forecast.</strong> <span id="plan-text"></span></p>
+</section>
+
+<section id="backtest">
+  <h2>Back-test, like for like</h2>
+  <p class="finding" id="back-finding"></p>
+  <ul class="plain" id="back-list" style="margin:0 0 18px"></ul>
+  <div class="card">
+    <h3>Reply window: average and largest miss in students</h3>
+    <p class="sub">Each row is one class, projected week by week from the class or classes named and compared with the class that enrolled. Read across a row to compare the three methods on the same information.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Reply window back-test"><table id="back-table"></table></div>
+    <p class="source" id="back-source"></p>
+  </div>
+  <div id="back-chart"></div>
+  <div class="card">
+    <h3>The other phases: the two SQL methods</h3>
+    <p class="sub">Outside the reply window the yield model is not fitted, so only the ratio and the pipeline have figures.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Back-test in the other phases"><table id="back-other"></table></div>
+    <p class="source">Average miss is the mean absolute error across the weeks in the phase. "n/a" means the method had no figure in that phase. Synthetic data.</p>
+  </div>
+</section>
+
+<section id="seeds" hidden>
+  <h2>The same back-test on other random seeds</h2>
+  <p class="finding" id="seed-finding"></p>
+  <div class="card">
+    <h3>Reply window: median average miss, with the lowest and highest</h3>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Seed study"><table id="seed-table"></table></div>
+    <p class="source">Each seed generates a different set of records with the same settings. The data and the model are rebuilt on each one, and the misses in the reply window are recorded. Synthetic data.</p>
+  </div>
+</section>
+
+<section id="bias">
+  <h2>Bias check</h2>
+  <p class="finding" id="bias-finding"></p>
+  <ul class="plain">
+    <li>For each group of admitted students who had not replied, add up the enrollments the method expected and compare the sum with the number who enrolled.</li>
+    <li>The gap is expected minus actual, as a share of the group, in percentage points. A positive gap means the method expected too many.</li>
+    <li><strong>A flag</strong> means the gap is at least <span data-m="flag_points"></span> percentage points and at least <span data-m="flag_z"></span> standard deviations. For the yield model the standard deviation includes the uncertainty in the fit. A gap at this level would be rare by chance if the projection were right.</li>
+    <li>The groups overlap: one student is in several of them. Read flags as a pattern across weeks, not one at a time.</li>
+    <li>Groups with fewer than <span data-m="group_min"></span> undecided admits in a week are not checked that week.</li>
+    <li id="bias-groups"></li>
+  </ul>
+  <div class="card" style="margin-top:18px">
+    <h3>Group checks and flags, by class and method</h3>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Bias check summary"><table id="bias-table"></table></div>
+    <p class="source">A flag is a prompt to look, not a verdict. On the report, the newest class's own check appears only when "Show what happened next" is on, because it needs outcomes after the report date. Synthetic data.</p>
+  </div>
+</section>
+
+<section id="limits">
+  <h2>Limits</h2>
+  <p class="finding">This is a working example of a method, not a study of any college.</p>
+  <ul class="plain">
+    <li><strong>Synthetic data.</strong> The accuracy figures describe the method on generated records. They do not describe any real college.</li>
+    <li><strong>The generator is steadier than real life.</strong> Its yield behavior is the same from year to year, apart from the one late-aid year that was planted. A real college's behavior moves more, so real errors would be larger than the ones shown here.</li>
+    <li><strong>The late-aid year changes timing only.</strong> Deposits arrive later in that class. The number who enroll in the end is not changed by it. A real disruption could change both.</li>
+    <li><strong id="limit-classes"></strong> <span id="limit-classes-text"></span></li>
+    <li><strong>One seed is one draw.</strong> The records come from random numbers, and another draw gives different errors. <span id="limit-seeds"></span></li>
+    <li><strong>The range is narrower than the real uncertainty.</strong> It covers chance in how undecided admits reply and the uncertainty in the fitted model, with everything else held fixed. <span id="limit-range"></span></li>
+    <li><strong>The goal is invented.</strong> <span id="limit-goal"></span></li>
+    <li><strong>No race or ethnicity.</strong> Race and ethnicity are not in the example data. A real bias check would add the institution's own reporting categories.</li>
+    <li><strong>The reported totals are invented.</strong> The reconciliation shows that the cleaning rules work on these files. It says nothing about any real filing.</li>
+  </ul>
+</section>
+
+<hr>
+<footer>
+  <p><span class="status-pill" id="checks-pill"></span></p>
+  <p>Built by Eric Stetler with Claude Code, an AI coding agent. The pipeline is Python and SQL with no paid tools; the charts are hand-built SVG. The pages read two data files and nothing else.</p>
+  <p>The college in this example is invented. Any resemblance to a real college is coincidental.</p>
+  <p><a id="foot-report" href="index.html">Back to the weekly report</a> · <a id="foot-summary" href="summary.html">One-page summary for leadership</a></p>
+</footer>
+
+</div>
+<script src="data/report-data.js"></script>
+<script src="data/checks.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/core.js"></script>
+<script src="js/methods.js"></script>
+</body>
+</html>

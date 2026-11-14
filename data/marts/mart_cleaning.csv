@@ -1,0 +1,22 @@
+cycle,step,label,n
+2023,1,Application rows in the export,10637
+2024,1,Application rows in the export,11132
+2025,1,Application rows in the export,10402
+2023,2,Started but never submitted,-847
+2024,2,Started but never submitted,-888
+2025,2,Started but never submitted,-828
+2023,3,Staff test records,-8
+2024,3,Staff test records,-8
+2025,3,Staff test records,-8
+2023,4,Second file from the same person,-78
+2024,4,Second file from the same person,-60
+2025,4,Second file from the same person,-77
+2023,5,"Submitted applications, one per person",9704
+2024,5,"Submitted applications, one per person",10176
+2025,5,"Submitted applications, one per person",9489
+2023,6,Never completed,-292
+2024,6,Never completed,-306
+2025,6,Never completed,-285
+2023,7,Reportable applications,9412
+2024,7,Reportable applications,9870
+2025,7,Reportable applications,9204
